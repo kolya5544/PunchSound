@@ -104,12 +104,15 @@ public class PunchSoundCommand extends Command {
     if (action.equals("addcurrent")) {
       ServerAddress current = PunchSoundRules.currentServerAddress();
       if (current == null) {
-        this.displayMessage(Component.text("No current multiplayer server found.", NamedTextColor.RED));
+        this.displayMessage(Component.translatable(
+            "punchsound.commands.noCurrentServer",
+            NamedTextColor.RED
+        ));
         return;
       }
 
       PunchSoundRules.addServer(list, current.toString());
-      this.saveAndDisplay("Added current server to server " + arguments[0] + ": " + current);
+      this.saveAndDisplay("punchsound.commands.server.addCurrent", arguments[0], current.toString());
       return;
     }
 
@@ -121,15 +124,21 @@ public class PunchSoundCommand extends Command {
     String address = arguments[2];
     if (action.equals("add")) {
       PunchSoundRules.addServer(list, address);
-      this.saveAndDisplay("Added server to " + arguments[0] + ": "
-          + PunchSoundRules.normalizeServerEntry(address));
+      this.saveAndDisplay(
+          "punchsound.commands.server.add",
+          arguments[0],
+          PunchSoundRules.normalizeServerEntry(address)
+      );
       return;
     }
 
     if (action.equals("remove") || action.equals("delete")) {
       boolean removed = PunchSoundRules.removeServer(list, address);
-      this.saveAndDisplay((removed ? "Removed" : "Did not find") + " server in "
-          + arguments[0] + ": " + PunchSoundRules.normalizeServerEntry(address));
+      this.saveAndDisplay(
+          removed ? "punchsound.commands.server.remove" : "punchsound.commands.server.notFound",
+          arguments[0],
+          PunchSoundRules.normalizeServerEntry(address)
+      );
       return;
     }
 
@@ -168,15 +177,21 @@ public class PunchSoundCommand extends Command {
     String player = arguments[2];
     if (action.equals("add")) {
       PunchSoundRules.addPlayer(list, player);
-      this.saveAndDisplay("Added player to " + arguments[0] + ": "
-          + PunchSoundRules.normalizePlayerEntry(player));
+      this.saveAndDisplay(
+          "punchsound.commands.player.add",
+          arguments[0],
+          PunchSoundRules.normalizePlayerEntry(player)
+      );
       return;
     }
 
     if (action.equals("remove") || action.equals("delete")) {
       boolean removed = PunchSoundRules.removePlayer(list, player);
-      this.saveAndDisplay((removed ? "Removed" : "Did not find") + " player in "
-          + arguments[0] + ": " + PunchSoundRules.normalizePlayerEntry(player));
+      this.saveAndDisplay(
+          removed ? "punchsound.commands.player.remove" : "punchsound.commands.player.notFound",
+          arguments[0],
+          PunchSoundRules.normalizePlayerEntry(player)
+      );
       return;
     }
 
@@ -185,24 +200,24 @@ public class PunchSoundCommand extends Command {
 
   private void handleFriends(String[] arguments) {
     if (arguments.length != 1) {
-      this.displayMessage(Component.text("/punchsound friends <on|off>", NamedTextColor.GRAY));
+      this.displayMessage(Component.translatable("punchsound.commands.usage.friends", NamedTextColor.GRAY));
       return;
     }
 
     String value = arguments[0].toLowerCase();
     if (value.equals("on") || value.equals("true")) {
       this.addon.configuration().friendsOnly().set(true);
-      this.saveAndDisplay("Friends-only punches enabled.");
+      this.saveAndDisplay("punchsound.commands.friends.enabled");
       return;
     }
 
     if (value.equals("off") || value.equals("false")) {
       this.addon.configuration().friendsOnly().set(false);
-      this.saveAndDisplay("Friends-only punches disabled.");
+      this.saveAndDisplay("punchsound.commands.friends.disabled");
       return;
     }
 
-    this.displayMessage(Component.text("/punchsound friends <on|off>", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.friends", NamedTextColor.GRAY));
   }
 
   private List<ServerRuleEntry> serverList(String name) {
@@ -233,20 +248,38 @@ public class PunchSoundCommand extends Command {
 
   private void displayServerList(String name, List<ServerRuleEntry> list) {
     if (list.isEmpty()) {
-      this.displayMessage(Component.text("Server " + name + " is empty.", NamedTextColor.GRAY));
+      this.displayMessage(Component.translatable(
+          "punchsound.commands.server.empty",
+          NamedTextColor.GRAY,
+          Component.text(name)
+      ));
       return;
     }
 
-    this.displayMessage(Component.text("Server " + name + ": " + joinServers(list), NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable(
+        "punchsound.commands.server.list",
+        NamedTextColor.GRAY,
+        Component.text(name),
+        Component.text(joinServers(list))
+    ));
   }
 
   private void displayPlayerList(String name, List<PlayerRuleEntry> list) {
     if (list.isEmpty()) {
-      this.displayMessage(Component.text("Player " + name + " is empty.", NamedTextColor.GRAY));
+      this.displayMessage(Component.translatable(
+          "punchsound.commands.player.empty",
+          NamedTextColor.GRAY,
+          Component.text(name)
+      ));
       return;
     }
 
-    this.displayMessage(Component.text("Player " + name + ": " + joinPlayers(list), NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable(
+        "punchsound.commands.player.list",
+        NamedTextColor.GRAY,
+        Component.text(name),
+        Component.text(joinPlayers(list))
+    ));
   }
 
   private String joinServers(List<ServerRuleEntry> list) {
@@ -265,30 +298,42 @@ public class PunchSoundCommand extends Command {
     return String.join(", ", values);
   }
 
-  private void saveAndDisplay(String message) {
+  private void saveAndDisplay(String translationKey, String... arguments) {
     try {
       this.addon.saveConfiguration();
-      this.displayMessage(Component.text(message, NamedTextColor.GREEN));
+      this.displayMessage(this.translated(translationKey, NamedTextColor.GREEN, arguments));
     } catch (ConfigurationSaveException exception) {
-      this.displayMessage(Component.text("Changed, but failed to save configuration.", NamedTextColor.RED));
+      this.displayMessage(Component.translatable(
+          "punchsound.commands.saveFailed",
+          NamedTextColor.RED
+      ));
       this.addon.logger().warn("Failed to save Punch Sound configuration.", exception);
     }
   }
 
+  private Component translated(String translationKey, net.labymod.api.client.component.format.TextColor color, String... arguments) {
+    Component[] components = new Component[arguments.length];
+    for (int i = 0; i < arguments.length; i++) {
+      components[i] = Component.text(arguments[i]);
+    }
+
+    return Component.translatable(translationKey, color, components);
+  }
+
   private void displayHelp() {
-    this.displayMessage(Component.text("/punchsound server <whitelist|blacklist> <add|addcurrent|remove|list|clear>", NamedTextColor.GRAY));
-    this.displayMessage(Component.text("/punchsound player <whitelist|blacklist> <add|remove|list|clear>", NamedTextColor.GRAY));
-    this.displayMessage(Component.text("/punchsound friends <on|off>", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.server", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.player", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.friends", NamedTextColor.GRAY));
   }
 
   private void displayServerHelp() {
-    this.displayMessage(Component.text("/punchsound server <whitelist|blacklist> add <address>", NamedTextColor.GRAY));
-    this.displayMessage(Component.text("/punchsound server <whitelist|blacklist> addcurrent", NamedTextColor.GRAY));
-    this.displayMessage(Component.text("/punchsound server <whitelist|blacklist> remove <address>", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.serverAdd", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.serverAddCurrent", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.serverRemove", NamedTextColor.GRAY));
   }
 
   private void displayPlayerHelp() {
-    this.displayMessage(Component.text("/punchsound player <whitelist|blacklist> add <name-or-uuid>", NamedTextColor.GRAY));
-    this.displayMessage(Component.text("/punchsound player <whitelist|blacklist> remove <name-or-uuid>", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.playerAdd", NamedTextColor.GRAY));
+    this.displayMessage(Component.translatable("punchsound.commands.usage.playerRemove", NamedTextColor.GRAY));
   }
 }

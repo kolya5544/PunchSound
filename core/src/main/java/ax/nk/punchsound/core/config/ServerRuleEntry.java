@@ -30,12 +30,14 @@ public class ServerRuleEntry extends Config implements ListSettingConfig {
   @Override
   public @NotNull Component entryDisplayName() {
     String value = this.address.get();
-    return Component.text(value.isBlank() ? "New server" : value);
+    return value.isBlank()
+        ? Component.translatable("punchsound.settings.serverRuleAddress.newEntry")
+        : Component.text(value);
   }
 
   @Override
   public @NotNull Component newEntryTitle() {
-    return Component.text("New server");
+    return Component.translatable("punchsound.settings.serverRuleAddress.newEntry");
   }
 
   @Override

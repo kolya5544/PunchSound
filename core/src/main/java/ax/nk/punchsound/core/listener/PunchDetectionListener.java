@@ -60,7 +60,7 @@ public class PunchDetectionListener {
     }
 
     if (config.registeredHits().get() && this.wasClientPlayerHurt(clientPlayer)) {
-      this.playSound("registered hit");
+      this.playSound("punchsound.messages.reason.registeredHit");
     }
 
     if (config.swingInference().get()) {
@@ -109,7 +109,7 @@ public class PunchDetectionListener {
           player.getUniqueId(),
           now + this.addon.configuration().cooldownMillis().get()
       );
-      this.playSound("swing inferred from " + player.getName());
+      this.playSound("punchsound.messages.reason.swingInferred", Component.text(player.getName()));
     }
   }
 
@@ -160,32 +160,33 @@ public class PunchDetectionListener {
         + first.getZ() * second.getZ();
   }
 
-  private void playSound(String reason) {
+  private void playSound(String reasonTranslationKey, Component... reasonArguments) {
     long now = System.currentTimeMillis();
     PunchSoundConfiguration config = this.addon.configuration();
     if (this.lastGlobalSoundMillis + config.cooldownMillis().get() > now) {
       return;
     }
 
-    this.notifyActuated(reason);
+    this.notifyActuated(reasonTranslationKey, reasonArguments);
 
     try {
       ResourceLocation sound = ResourceLocation.parse(config.selectedSound());
       Laby.labyAPI().minecraft().sounds().playSound(sound, config.volume().get(), config.pitch().get());
       this.lastGlobalSoundMillis = now;
     } catch (Exception exception) {
-      this.addon.logger().warn("Failed to play punch sound for {}.", reason, exception);
+      this.addon.logger().warn("Failed to play punch sound for {}.", reasonTranslationKey, exception);
     }
   }
 
-  private void notifyActuated(String reason) {
+  private void notifyActuated(String reasonTranslationKey, Component... reasonArguments) {
     if (!this.addon.configuration().chatNotifications().get()) {
       return;
     }
 
     Component message = Component.text("[Punch Sound] ", NamedTextColor.AQUA)
-        .append(Component.text("Detected punch: ", NamedTextColor.GRAY))
-        .append(Component.text(reason, NamedTextColor.WHITE));
+        .append(Component.translatable("punchsound.messages.detectedPunch", NamedTextColor.GRAY))
+        .append(Component.text(" "))
+        .append(Component.translatable(reasonTranslationKey, NamedTextColor.WHITE, reasonArguments));
 
     Laby.labyAPI().minecraft().chatExecutor().displayClientMessage(message, false);
   }

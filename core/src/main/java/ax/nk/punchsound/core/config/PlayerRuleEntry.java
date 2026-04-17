@@ -30,12 +30,14 @@ public class PlayerRuleEntry extends Config implements ListSettingConfig {
   @Override
   public @NotNull Component entryDisplayName() {
     String value = this.player.get();
-    return Component.text(value.isBlank() ? "New player" : value);
+    return value.isBlank()
+        ? Component.translatable("punchsound.settings.playerRuleName.newEntry")
+        : Component.text(value);
   }
 
   @Override
   public @NotNull Component newEntryTitle() {
-    return Component.text("New player");
+    return Component.translatable("punchsound.settings.playerRuleName.newEntry");
   }
 
   @Override

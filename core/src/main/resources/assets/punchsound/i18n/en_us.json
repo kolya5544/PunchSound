@@ -43,12 +43,14 @@
       "serverRuleAddress": {
         "name": "Server address",
         "description": "Enter a server host, such as play.example.net, or host:port. If no port is entered, any port on that host matches.",
-        "placeholder": "play.example.net"
+        "placeholder": "play.example.net",
+        "newEntry": "New server"
       },
       "playerRuleName": {
         "name": "Player",
         "description": "Enter a Minecraft username or UUID.",
-        "placeholder": "PlayerName"
+        "placeholder": "PlayerName",
+        "newEntry": "New player"
       },
       "soundPreset": {
         "name": "Sound",
@@ -125,6 +127,46 @@
             }
           }
         }
+      }
+    },
+    "messages": {
+      "detectedPunch": "Detected punch:",
+      "reason": {
+        "registeredHit": "registered hit",
+        "swingInferred": "swing inferred from %s"
+      }
+    },
+    "commands": {
+      "noCurrentServer": "No current multiplayer server found.",
+      "saveFailed": "Changed, but failed to save configuration.",
+      "server": {
+        "add": "Added server to %s: %s",
+        "addCurrent": "Added current server to server %s: %s",
+        "remove": "Removed server from %s: %s",
+        "notFound": "Did not find server in %s: %s",
+        "empty": "Server %s is empty.",
+        "list": "Server %s: %s"
+      },
+      "player": {
+        "add": "Added player to %s: %s",
+        "remove": "Removed player from %s: %s",
+        "notFound": "Did not find player in %s: %s",
+        "empty": "Player %s is empty.",
+        "list": "Player %s: %s"
+      },
+      "friends": {
+        "enabled": "Friends-only punches enabled.",
+        "disabled": "Friends-only punches disabled."
+      },
+      "usage": {
+        "server": "/punchsound server <whitelist|blacklist> <add|addcurrent|remove|list|clear>",
+        "serverAdd": "/punchsound server <whitelist|blacklist> add <address>",
+        "serverAddCurrent": "/punchsound server <whitelist|blacklist> addcurrent",
+        "serverRemove": "/punchsound server <whitelist|blacklist> remove <address>",
+        "player": "/punchsound player <whitelist|blacklist> <add|remove|list|clear>",
+        "playerAdd": "/punchsound player <whitelist|blacklist> add <name-or-uuid>",
+        "playerRemove": "/punchsound player <whitelist|blacklist> remove <name-or-uuid>",
+        "friends": "/punchsound friends <on|off>"
       }
     }
   }
