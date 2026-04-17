@@ -1,0 +1,131 @@
+{
+  "punchsound": {
+    "settings": {
+      "enabled": {
+        "name": "Enabled"
+      },
+      "registeredHits": {
+        "name": "Registered hits (no whitelist support)",
+        "description": "Advanced fallback. Also plays when Minecraft marks you as hurt, but Minecraft does not tell this addon who hit you, so player whitelist, blacklist, and friends-only rules cannot apply."
+      },
+      "swingInference": {
+        "name": "Swing inference",
+        "description": "Detect nearby players swinging with their crosshair directly on your hitbox."
+      },
+      "chatNotifications": {
+        "name": "Chat notifications",
+        "description": "Print a client-only chat message when Punch Sound detects a punch."
+      },
+      "frontOnly": {
+        "name": "Front only",
+        "description": "Only detect inferred punches from players inside a 110 degree cone in front of you."
+      },
+      "friendsOnly": {
+        "name": "Only allow friends",
+        "description": "Only detect inferred punches from players in your LabyMod friends list. If LabyConnect is offline, no inferred punches pass this filter."
+      },
+      "serverWhitelist": {
+        "name": "Server whitelist",
+        "description": "When this list has entries, Punch Sound only runs on matching servers. Use /punchsound server whitelist addcurrent to add the server you are on."
+      },
+      "serverBlacklist": {
+        "name": "Server blacklist",
+        "description": "Punch Sound will not run on matching servers. Add either hostnames like play.example.net or host:port."
+      },
+      "playerWhitelist": {
+        "name": "Player whitelist",
+        "description": "When this list has entries, inferred punches only count from matching player names or UUIDs."
+      },
+      "playerBlacklist": {
+        "name": "Player blacklist",
+        "description": "Inferred punches from matching player names or UUIDs are ignored."
+      },
+      "serverRuleAddress": {
+        "name": "Server address",
+        "description": "Enter a server host, such as play.example.net, or host:port. If no port is entered, any port on that host matches.",
+        "placeholder": "play.example.net"
+      },
+      "playerRuleName": {
+        "name": "Player",
+        "description": "Enter a Minecraft username or UUID.",
+        "placeholder": "PlayerName"
+      },
+      "soundPreset": {
+        "name": "Sound",
+        "description": "Choose the sound Punch Sound plays.",
+        "entries": {
+          "PLAYER_HURT": "Player Hurt",
+          "PLAYER_ATTACK_CRIT": "Critical Hit",
+          "PLAYER_ATTACK_STRONG": "Strong Attack",
+          "ARROW_HIT_PLAYER": "Arrow Hit",
+          "NOTE_BLOCK_PLING": "Note Block Pling",
+          "EXPERIENCE_PICKUP": "Experience Pickup",
+          "CUSTOM": "Custom..."
+        }
+      },
+      "customSound": {
+        "name": "Custom sound",
+        "description": "Minecraft sound id to play when Sound is set to Custom.",
+        "placeholder": "minecraft:entity.player.hurt"
+      },
+      "volume": {
+        "name": "Volume"
+      },
+      "pitch": {
+        "name": "Pitch"
+      },
+      "detectionRange": {
+        "name": "Detection range",
+        "description": "Maximum distance for swing inference."
+      },
+      "cooldownMillis": {
+        "name": "Cooldown",
+        "description": "Minimum time between Punch Sound alerts."
+      },
+      "sections": {
+        "basic": {
+          "header": {
+            "basic": {
+              "name": "Basic"
+            }
+          }
+        },
+        "detection": {
+          "header": {
+            "detection": {
+              "name": "Detection"
+            }
+          }
+        },
+        "servers": {
+          "header": {
+            "servers": {
+              "name": "Server Rules"
+            }
+          }
+        },
+        "players": {
+          "header": {
+            "players": {
+              "name": "Player Rules"
+            }
+          }
+        },
+        "sound": {
+          "header": {
+            "sound": {
+              "name": "Sound"
+            }
+          }
+        },
+        "advanced": {
+          "header": {
+            "advanced": {
+              "name": "Advanced"
+            }
+          }
+        }
+      }
+    }
+  }
+}
