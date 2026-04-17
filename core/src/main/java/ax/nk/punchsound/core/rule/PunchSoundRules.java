@@ -1,8 +1,8 @@
-package dev.kolya5544.punchsound.core.rule;
+package ax.nk.punchsound.core.rule;
 
-import dev.kolya5544.punchsound.core.PunchSoundConfiguration;
-import dev.kolya5544.punchsound.core.config.PlayerRuleEntry;
-import dev.kolya5544.punchsound.core.config.ServerRuleEntry;
+import ax.nk.punchsound.core.PunchSoundConfiguration;
+import ax.nk.punchsound.core.config.PlayerRuleEntry;
+import ax.nk.punchsound.core.config.ServerRuleEntry;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;

@@ -1,4 +1,4 @@
-package dev.kolya5544.punchsound.core.config;
+package ax.nk.punchsound.core.config;
 
 public enum SoundPreset {
   PLAYER_HURT("minecraft:entity.player.hurt"),

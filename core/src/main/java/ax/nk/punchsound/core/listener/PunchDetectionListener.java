@@ -1,8 +1,8 @@
-package dev.kolya5544.punchsound.core.listener;
+package ax.nk.punchsound.core.listener;
 
-import dev.kolya5544.punchsound.core.PunchSoundAddon;
-import dev.kolya5544.punchsound.core.PunchSoundConfiguration;
-import dev.kolya5544.punchsound.core.rule.PunchSoundRules;
+import ax.nk.punchsound.core.PunchSoundAddon;
+import ax.nk.punchsound.core.PunchSoundConfiguration;
+import ax.nk.punchsound.core.rule.PunchSoundRules;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;

@@ -5,11 +5,11 @@ plugins {
 
 val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
 
-group = "dev.kolya5544.punchsound"
+group = "ax.nk.punchsound"
 version = providers.environmentVariable("VERSION").getOrElse("1.0.0")
 
 labyMod {
-    defaultPackageName = "dev.kolya5544.punchsound"
+    defaultPackageName = "ax.nk.punchsound"
 
     minecraft {
         registerVersion(versions.toTypedArray()) {

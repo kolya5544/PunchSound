@@ -1,8 +1,8 @@
-package dev.kolya5544.punchsound.core;
+package ax.nk.punchsound.core;
 
-import dev.kolya5544.punchsound.core.config.PlayerRuleEntry;
-import dev.kolya5544.punchsound.core.config.ServerRuleEntry;
-import dev.kolya5544.punchsound.core.config.SoundPreset;
+import ax.nk.punchsound.core.config.PlayerRuleEntry;
+import ax.nk.punchsound.core.config.ServerRuleEntry;
+import ax.nk.punchsound.core.config.SoundPreset;
 import java.util.ArrayList;
 import java.util.List;
 import net.labymod.api.addon.AddonConfig;

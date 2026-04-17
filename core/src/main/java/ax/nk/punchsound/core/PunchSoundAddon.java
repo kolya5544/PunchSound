@@ -1,7 +1,7 @@
-package dev.kolya5544.punchsound.core;
+package ax.nk.punchsound.core;
 
-import dev.kolya5544.punchsound.core.command.PunchSoundCommand;
-import dev.kolya5544.punchsound.core.listener.PunchDetectionListener;
+import ax.nk.punchsound.core.command.PunchSoundCommand;
+import ax.nk.punchsound.core.listener.PunchDetectionListener;
 import net.labymod.api.addon.LabyAddon;
 import net.labymod.api.models.addon.annotation.AddonMain;
 

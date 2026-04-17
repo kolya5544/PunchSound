@@ -1,10 +1,10 @@
-package dev.kolya5544.punchsound.core.command;
+package ax.nk.punchsound.core.command;
 
-import dev.kolya5544.punchsound.core.PunchSoundAddon;
-import dev.kolya5544.punchsound.core.PunchSoundConfiguration;
-import dev.kolya5544.punchsound.core.config.PlayerRuleEntry;
-import dev.kolya5544.punchsound.core.config.ServerRuleEntry;
-import dev.kolya5544.punchsound.core.rule.PunchSoundRules;
+import ax.nk.punchsound.core.PunchSoundAddon;
+import ax.nk.punchsound.core.PunchSoundConfiguration;
+import ax.nk.punchsound.core.config.PlayerRuleEntry;
+import ax.nk.punchsound.core.config.ServerRuleEntry;
+import ax.nk.punchsound.core.rule.PunchSoundRules;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;

@@ -1,4 +1,4 @@
-package dev.kolya5544.punchsound.core.config;
+package ax.nk.punchsound.core.config;
 
 import net.labymod.api.client.component.Component;
 import net.labymod.api.client.gui.screen.widget.widgets.input.TextFieldWidget.TextFieldSetting;
