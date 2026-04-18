@@ -24,7 +24,7 @@ labyMod {
 
     addonInfo {
         namespace = "punchsound"
-        displayName = "Punch Sound"
+        displayName = "PunchSound"
         author = "kolya5544"
         description = "Play a configurable local sound when another player punches you."
         minecraftVersion = "*"

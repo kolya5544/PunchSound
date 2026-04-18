@@ -183,7 +183,7 @@ public class PunchDetectionListener {
       return;
     }
 
-    Component message = Component.text("[Punch Sound] ", NamedTextColor.AQUA)
+    Component message = Component.text("[PunchSound] ", NamedTextColor.AQUA)
         .append(Component.translatable("punchsound.messages.detectedPunch", NamedTextColor.GRAY))
         .append(Component.text(" "))
         .append(Component.translatable(reasonTranslationKey, NamedTextColor.WHITE, reasonArguments));

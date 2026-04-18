@@ -14,7 +14,7 @@ public class PunchSoundAddon extends LabyAddon<PunchSoundConfiguration> {
     this.registerListener(new PunchDetectionListener(this));
     this.registerCommand(new PunchSoundCommand(this));
 
-    this.logger().info("Punch Sound enabled");
+    this.logger().info("PunchSound enabled");
   }
 
   @Override

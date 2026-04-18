@@ -14,7 +14,7 @@
       },
       "chatNotifications": {
         "name": "Chat notifications",
-        "description": "Print a client-only chat message when Punch Sound detects a punch."
+        "description": "Print a client-only chat message when PunchSound detects a punch."
       },
       "frontOnly": {
         "name": "Front only",
@@ -26,11 +26,11 @@
       },
       "serverWhitelist": {
         "name": "Server whitelist",
-        "description": "When this list has entries, Punch Sound only runs on matching servers. Use /punchsound server whitelist addcurrent to add the server you are on."
+        "description": "When this list has entries, PunchSound only runs on matching servers. Use /punchsound server whitelist addcurrent to add the server you are on."
       },
       "serverBlacklist": {
         "name": "Server blacklist",
-        "description": "Punch Sound will not run on matching servers. Add either hostnames like play.example.net or host:port."
+        "description": "PunchSound will not run on matching servers. Add either hostnames like play.example.net or host:port."
       },
       "playerWhitelist": {
         "name": "Player whitelist",
@@ -54,7 +54,7 @@
       },
       "soundPreset": {
         "name": "Sound",
-        "description": "Choose the sound Punch Sound plays.",
+        "description": "Choose the sound PunchSound plays.",
         "entries": {
           "PLAYER_HURT": "Player Hurt",
           "PLAYER_ATTACK_CRIT": "Critical Hit",
@@ -82,7 +82,7 @@
       },
       "cooldownMillis": {
         "name": "Cooldown",
-        "description": "Minimum time between Punch Sound alerts."
+        "description": "Minimum time between PunchSound alerts."
       },
       "sections": {
         "basic": {
@@ -144,6 +144,7 @@
         "addCurrent": "Added current server to server %s: %s",
         "remove": "Removed server from %s: %s",
         "notFound": "Did not find server in %s: %s",
+        "clear": "Cleared server %s.",
         "empty": "Server %s is empty.",
         "list": "Server %s: %s"
       },
@@ -151,6 +152,7 @@
         "add": "Added player to %s: %s",
         "remove": "Removed player from %s: %s",
         "notFound": "Did not find player in %s: %s",
+        "clear": "Cleared player %s.",
         "empty": "Player %s is empty.",
         "list": "Player %s: %s"
       },

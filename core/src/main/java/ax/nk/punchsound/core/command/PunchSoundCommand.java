@@ -22,7 +22,7 @@ public class PunchSoundCommand extends Command {
   public PunchSoundCommand(PunchSoundAddon addon) {
     super("punchsound", "psound");
     this.addon = addon;
-    this.messagePrefix(Component.text("[Punch Sound]", NamedTextColor.AQUA));
+    this.messagePrefix(Component.text("[PunchSound]", NamedTextColor.AQUA));
   }
 
   @Override
@@ -97,7 +97,7 @@ public class PunchSoundCommand extends Command {
 
     if (action.equals("clear")) {
       list.clear();
-      this.saveAndDisplay("Cleared server " + arguments[0] + ".");
+      this.saveAndDisplay("punchsound.commands.server.clear", arguments[0]);
       return;
     }
 
@@ -165,7 +165,7 @@ public class PunchSoundCommand extends Command {
 
     if (action.equals("clear")) {
       list.clear();
-      this.saveAndDisplay("Cleared player " + arguments[0] + ".");
+      this.saveAndDisplay("punchsound.commands.player.clear", arguments[0]);
       return;
     }
 
@@ -307,7 +307,7 @@ public class PunchSoundCommand extends Command {
           "punchsound.commands.saveFailed",
           NamedTextColor.RED
       ));
-      this.addon.logger().warn("Failed to save Punch Sound configuration.", exception);
+      this.addon.logger().warn("Failed to save PunchSound configuration.", exception);
     }
   }
 
