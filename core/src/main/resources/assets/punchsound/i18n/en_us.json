@@ -60,18 +60,18 @@
         "name": "Sound",
         "description": "Choose the sound PunchSound plays.",
         "entries": {
-          "PLAYER_HURT": "Player Hurt",
-          "PLAYER_ATTACK_CRIT": "Critical Hit",
-          "PLAYER_ATTACK_STRONG": "Strong Attack",
-          "ARROW_HIT_PLAYER": "Arrow Hit",
-          "NOTE_BLOCK_PLING": "Note Block Pling",
-          "EXPERIENCE_PICKUP": "Experience Pickup",
-          "CUSTOM": "Custom..."
+          "playerHurt": "Hurt",
+          "playerAttackCrit": "Crit",
+          "playerAttackStrong": "Strong hit",
+          "arrowHitPlayer": "Arrow ding",
+          "noteBlockPling": "Pling",
+          "experiencePickup": "XP pickup",
+          "custom": "Custom"
         }
       },
       "customSound": {
         "name": "Custom sound",
-        "description": "Minecraft sound id to play when Sound is set to Custom.",
+        "description": "Minecraft sound ID to play when Sound is set to Custom.",
         "placeholder": "minecraft:entity.player.hurt"
       },
       "volume": {
