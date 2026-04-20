@@ -45,43 +45,47 @@ public class PunchSoundConfiguration extends AddonConfig {
 
   @SwitchSetting
   @SettingOrder(5)
+  private final ConfigProperty<Boolean> onlyWhenUnfocused = new ConfigProperty<>(true);
+
+  @SwitchSetting
+  @SettingOrder(6)
   private final ConfigProperty<Boolean> registeredHits = new ConfigProperty<>(false);
 
   @SwitchSetting
   @SettingSection(value = "players", translation = "punchsound.settings.sections.players")
-  @SettingOrder(6)
+  @SettingOrder(7)
   private final ConfigProperty<Boolean> friendsOnly = new ConfigProperty<>(false);
 
   @SettingSection(value = "servers", translation = "punchsound.settings.sections.servers")
-  @SettingOrder(7)
+  @SettingOrder(8)
   private final List<ServerRuleEntry> serverWhitelist = new ArrayList<>();
 
-  @SettingOrder(8)
+  @SettingOrder(9)
   private final List<ServerRuleEntry> serverBlacklist = new ArrayList<>();
 
-  @SettingOrder(9)
+  @SettingOrder(10)
   private final List<PlayerRuleEntry> playerWhitelist = new ArrayList<>();
 
-  @SettingOrder(10)
+  @SettingOrder(11)
   private final List<PlayerRuleEntry> playerBlacklist = new ArrayList<>();
 
   @DropdownSetting
   @DropdownEntryTranslationPrefix("punchsound.settings.soundPreset.entries")
   @SettingSection(value = "sound", translation = "punchsound.settings.sections.sound")
-  @SettingOrder(11)
+  @SettingOrder(12)
   private final ConfigProperty<SoundPreset> soundPreset = ConfigProperty.createEnum(SoundPreset.PLAYER_HURT);
 
   @TextFieldSetting(maxLength = 96)
   @SettingRequires(value = "soundPreset", required = "CUSTOM")
-  @SettingOrder(12)
+  @SettingOrder(13)
   private final ConfigProperty<String> customSound = new ConfigProperty<>("minecraft:entity.player.hurt");
 
   @SliderSetting(min = 0.05F, max = 2.0F, steps = 0.05F)
-  @SettingOrder(13)
+  @SettingOrder(14)
   private final ConfigProperty<Float> volume = new ConfigProperty<>(1.0F);
 
   @SliderSetting(min = 0.5F, max = 2.0F, steps = 0.05F)
-  @SettingOrder(14)
+  @SettingOrder(15)
   private final ConfigProperty<Float> pitch = new ConfigProperty<>(1.0F);
 
   @SliderSetting(min = 100.0F, max = 2000.0F, steps = 50.0F)
@@ -103,6 +107,10 @@ public class PunchSoundConfiguration extends AddonConfig {
 
   public ConfigProperty<Boolean> chatNotifications() {
     return this.chatNotifications;
+  }
+
+  public ConfigProperty<Boolean> onlyWhenUnfocused() {
+    return this.onlyWhenUnfocused;
   }
 
   public ConfigProperty<Boolean> frontOnly() {

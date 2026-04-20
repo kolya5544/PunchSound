@@ -16,6 +16,10 @@
         "name": "Chat notifications",
         "description": "Print a client-only chat message when PunchSound detects a punch."
       },
+      "onlyWhenUnfocused": {
+        "name": "Only when Minecraft is unfocused",
+        "description": "Only play the punch sound while the Minecraft window is not focused."
+      },
       "frontOnly": {
         "name": "Front only",
         "description": "Only detect inferred punches from players inside a 110 degree cone in front of you."

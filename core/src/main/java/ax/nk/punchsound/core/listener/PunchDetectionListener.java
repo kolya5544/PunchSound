@@ -163,6 +163,10 @@ public class PunchDetectionListener {
   private void playSound(String reasonTranslationKey, Component... reasonArguments) {
     long now = System.currentTimeMillis();
     PunchSoundConfiguration config = this.addon.configuration();
+    if (config.onlyWhenUnfocused().get() && Laby.labyAPI().minecraft().minecraftWindow().isFocused()) {
+      return;
+    }
+
     if (this.lastGlobalSoundMillis + config.cooldownMillis().get() > now) {
       return;
     }
